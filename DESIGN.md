@@ -8,9 +8,9 @@ The site is 1 deep field-green color world: the land at rest, with copper for th
 | --- | --- |
 | Canvas | Field green gradient `#0b1f17` → `#10301f` → `#1a2e1c`, olive and teal glows (never white) |
 | Highlight | Copper `#F5A35C`: the Jubilee, big numbers, active buttons, table headings |
-| Sabbatical year | Sage `#8FD6A4` cell and "✓ proved" chips |
+| Sabbatical year | Sage `#8FD6A4` cell and every "✓ proved" chip (1 meaning per color) |
 | Working year | Olive `#3f6140` cell |
-| Links and secondary chips | Sky `#86C5F0` |
+| Links and the loan panel | Mint `#9FE0C8` |
 | Text | Cream `#F3EEDF`; secondary `#B9C7B0` |
 | Headings | Fraunces 600 |
 | Body | Public Sans 400–800, 17 px (19 px at 2000 px and wider) |

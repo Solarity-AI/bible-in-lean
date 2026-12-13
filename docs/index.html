@@ -12,7 +12,7 @@
   :root {
     --bg1: #0b1f17; --bg2: #10301f; --bg3: #1a2e1c;
     --panel: rgba(16, 44, 30, .80); --panel2: rgba(22, 52, 40, .74);
-    --copper: #F5A35C; --sage: #8FD6A4; --sky: #86C5F0; --olive: #3f6140;
+    --copper: #F5A35C; --sage: #8FD6A4; --sky: #9FE0C8; --olive: #3f6140;
     --text: #F3EEDF; --muted: #B9C7B0; --line: rgba(245, 163, 92, .24);
     --r: 22px;
   }
@@ -43,14 +43,14 @@
   .panel.alt { background: var(--panel2); }
   .bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 26px; }
   .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(0,0,0,.25); }
-  .seg button { border: 0; cursor: pointer; padding: 10px 18px; border-radius: 999px; font: 600 15px "Public Sans", sans-serif;
+  .seg button { white-space: nowrap; border: 0; cursor: pointer; padding: 10px 18px; border-radius: 999px; font: 600 15px "Public Sans", sans-serif;
     color: var(--muted); background: transparent; }
   .seg button[aria-pressed="true"] { background: var(--copper); color: #1d1408; }
   .stepper { display: inline-flex; align-items: center; gap: 12px; color: var(--muted); font-weight: 600; }
   .stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer;
     background: rgba(255,255,255,.05); color: var(--text); font-size: 20px; }
   .stepper button:disabled { opacity: .35; cursor: default; }
-  .grid7 { display: grid; grid-template-columns: 110px repeat(7, 1fr); gap: 8px; }
+  .grid7 { display: grid; grid-template-columns: 110px repeat(7, minmax(0, 1fr)); gap: 8px; }
   .wk { color: var(--muted); font-size: 14px; align-self: center; }
   .cell { border-radius: 12px; padding: 10px 0; text-align: center; font-weight: 600; font-size: 15px;
     background: rgba(63,97,64,.55); color: var(--text); }
@@ -63,23 +63,32 @@
   .chip { padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(143,214,164,.16); color: var(--sage); }
   .chip.c { background: rgba(245,163,92,.16); color: var(--copper); }
   .chip.k { background: rgba(134,197,240,.16); color: var(--sky); }
-  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin-bottom: 28px; }
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 22px; margin-bottom: 28px; }
+  .wrap, section, .panel, header { min-width: 0; max-width: 100%; }
+  .scroll { overflow-x: auto; }
   label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; letter-spacing: .02em; }
   input[type=number], select { width: 100%; padding: 12px 14px; border-radius: 12px; font: 16px "Public Sans", sans-serif;
     color: var(--text); background: #0f2b1d; border: 1px solid rgba(143,214,164,.35); }
   input[type=range] { width: 100%; accent-color: var(--copper); }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px; }
   .tile { padding: 22px; border-radius: 18px; background: linear-gradient(150deg, #1f4a2e, #17443d); }
   .tile .who { color: var(--muted); font-size: 15px; }
   .tile .big { font-size: 38px; font-weight: 800; color: var(--copper); line-height: 1.2; margin: 6px 0; }
   .tile .note { font-size: 14px; color: var(--muted); }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; }
   details { border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 20px 24px; margin-bottom: 14px; }
-  summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; display: grid; grid-template-columns: 1fr auto 22px; align-items: center; gap: 6px 16px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--copper); font-size: 22px; line-height: 1; }
+  summary::after { content: "+"; color: var(--copper); font-size: 22px; line-height: 1; flex: none; width: 22px; text-align: center; }
   details[open] summary::after { content: "–"; }
-  summary .tag { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--sage); white-space: nowrap; align-self: center; }
+  summary .tag { font-size: 13px; font-weight: 600; color: var(--sage); white-space: nowrap; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 0 16px; align-items: start; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .filters button { cursor: pointer; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(143,214,164,.4); background: transparent; color: var(--muted); font: 600 15px "Public Sans", sans-serif; }
+  .filters button[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #0d2a19; }
+  .caption { color: var(--muted); font-size: 15px; margin: -10px 0 22px; }
+  #cycleLabel { white-space: nowrap; }
+  footer a { white-space: nowrap; }
   details p, details table, details blockquote { margin-top: 16px; }
   blockquote { margin: 16px 0 0; padding: 14px 18px; border-left: 3px solid var(--copper); background: rgba(0,0,0,.18); border-radius: 0 12px 12px 0; }
   blockquote cite { display: block; margin-top: 6px; font-style: normal; font-size: 14px; }
@@ -93,13 +102,17 @@
   footer { margin-top: 80px; color: var(--muted); font-size: 14px; line-height: 1.8; }
   @media (max-width: 640px) {
     .wrap { padding: 36px 18px 72px; } .panel { padding: 20px; }
-    .grid7 { grid-template-columns: repeat(7, 1fr); gap: 5px; } .wk { display: none; } .jrow { grid-column: 1 / -1; }
+    .grid7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    summary { grid-template-columns: 1fr 22px; } summary .t { grid-column: 1; grid-row: 1; } summary::after { grid-column: 2; grid-row: 1; }
+    summary .tag { grid-column: 1; grid-row: 2; white-space: normal; }
+    .bar { flex-direction: column; align-items: stretch; } .stepper { justify-content: space-between; } .wk { display: none; } .jrow { grid-column: 1 / -1; }
     .cell { font-size: 12px; padding: 8px 0; border-radius: 8px; }
     .tile .big { font-size: 30px; }
   }
   @media (min-width: 2000px) {
     body { font-size: 19px; } .wrap { max-width: 1480px; } .cell { font-size: 17px; padding: 14px 0; }
     .sub, .count, label, .legend, .tile .note { font-size: 17px; }
+    .chip, summary .tag, code, .seg button, th, td { font-size: 16px; } .draft { font-size: 17px; }
   }
 </style>
 </head>
@@ -120,6 +133,7 @@
         <div class="seg" id="readingSeg" role="group" aria-label="Reading"></div>
         <div class="stepper"><button id="prev" aria-label="Previous cycle">‹</button><span id="cycleLabel" aria-live="polite"></span><button id="next" aria-label="Next cycle">›</button></div>
       </div>
+      <p class="caption" id="readingCaption"></p>
       <div class="grid7" id="grid"></div>
       <div class="legend"><span><i style="background:rgba(63,97,64,.9)"></i>Sow and reap</span><span><i style="background:var(--sage)"></i>Sabbatical year: the land rests, loans are released</span><span><i style="background:var(--copper)"></i>Jubilee: land returns, liberty proclaimed</span></div>
       <div class="chips" id="gridChips"></div>
@@ -149,7 +163,7 @@
         <div><label for="redeem">Year bought back: <b id="redeemLabel"></b></label><input id="redeem" type="range" min="10" max="50" value="20"></div>
       </div>
       <div class="tiles" id="priceTiles" aria-live="polite"></div>
-      <div class="chips"><span class="chip">✓ never negative (proved)</span><span class="chip">✓ same rate both ways (proved)</span><span class="chip c">✓ 0 at the Jubilee (proved)</span></div>
+      <div class="chips"><span class="chip">✓ never negative (proved)</span><span class="chip">✓ same rate both ways (proved)</span><span class="chip">✓ 0 at the Jubilee (proved)</span></div>
       <p class="muted" style="margin:18px 0 0">Every year count here comes from the Lean code (<code>lake exe export</code>); the page only multiplies by your price per year.</p>
     </div>
   </section>
@@ -157,43 +171,45 @@
   <section aria-labelledby="proved">
     <h2 id="proved">What Lean proved</h2>
     <p class="sub">Each card is a theorem about every year, not a sample. Open one for what it says.</p>
-    <details><summary>The Jubilee is every 50th year <span class="tag">✓ proved · every year</span></summary>
+    <div class="cards">
+    <details><summary><span class="t">The Jubilee is every 50th year</span><span class="tag">✓ proved · every year</span></summary>
       <p>The calendar is a counter that walks year by year as the verses count. In the 50-year cycle, year <i>n</i> is a Jubilee exactly when <i>n</i> is a multiple of 50 (<code>jubilee_fifty_iff</code>); in the 49-year cycle, the Jubilees are 50, 99, 148, ... (<code>jubilee_fortyNine_iff</code>). In both, the first Jubilee is year 50 (<code>first_jubilee_is_fiftieth</code>), and the next comes 50 or 49 years later with none between (<code>jubilee_gap_fifty</code>, <code>jubilee_gap_fortyNine</code>).</p></details>
-    <details><summary>7 sabbaths of years before every Jubilee <span class="tag">✓ proved · every Jubilee</span></summary>
+    <details><summary><span class="t">7 sabbaths of years before every Jubilee</span><span class="tag">✓ proved · every Jubilee</span></summary>
       <p>In the 49 years before any Jubilee, exactly 7 are sabbatical years (<code>seven_sabbaticals_before_jubilee</code>), 1, 8, 15, 22, 29, 36 and 43 years before it (<code>sabbaticals_before_jubilee</code>). The seventh is the year just before the Jubilee, so the land rests 2 years running (<code>sabbatical_just_before_jubilee</code>), and a Jubilee is never itself a sabbatical year (<code>jubilee_not_sabbatical</code>).</p></details>
-    <details><summary>Where the 2 readings part <span class="tag">✓ proved</span></summary>
+    <details><summary><span class="t">Where the 2 readings part</span><span class="tag">✓ proved</span></summary>
       <p>They agree on every year up to 50, then part: year 56 is a sabbatical year only in the 49-year cycle, year 57 only in the 50-year cycle (<code>readings_agree_until_fifty_then_part</code>). Every year where they differ, up to year 350, is in <a href="https://github.com/Solarity-AI/bible-in-lean/blob/main/results/differences.csv">results/differences.csv</a>.</p></details>
-    <details><summary>Every loan is released <span class="tag">✓ proved · every year</span></summary>
+    <details><summary><span class="t">Every loan is released</span><span class="tag">✓ proved · every year</span></summary>
       <p>The release year is a sabbatical year and none comes before it (<code>releaseWait_correct</code>). 49-year cycle: at most 6 years (<code>release_within_six_fortyNine</code>). 50-year cycle: at most 7, and 7 only for a loan made in a Jubilee year (<code>release_within_seven_fifty</code>).</p></details>
-    <details><summary>The redemption price is fair and never negative <span class="tag">✓ proved · every sale</span></summary>
+    <details><summary><span class="t">The redemption price is fair and never negative</span><span class="tag">✓ proved · every sale</span></summary>
       <p>For any sale year and any redemption year up to the Jubilee: the overplus is never negative (<code>overplus_nonneg</code>) and never more than the price (<code>overplus_le_price</code>); the seller pays the same rate per year as the buyer paid (<code>overplus_eq</code>), so the buyer keeps exactly the value of the years used (<code>fair_split</code>); later costs no more (<code>overplus_antitone</code>), and at the Jubilee it is 0 (<code>overplus_at_jubilee</code>). Counted past the Jubilee, the same formula would turn negative (<code>overplus_negative_past_jubilee</code>): the Jubilee is what keeps it fair.</p></details>
-    <details><summary>Every cited verse is kept word for word <span class="tag">✓ proved · 26 verses</span></summary>
+    <details><summary><span class="t">Every cited verse is kept word for word</span><span class="tag">✓ proved · 26 verses</span></summary>
       <p>Every verse a rule or note cites is one of the 26 King James Version verses in Lean (<code>cites_known_verses</code>), and each of them is used (<code>every_verse_used</code>). CI compares the Lean text with the pinned Project Gutenberg file byte for byte.</p></details>
+    </div>
   </section>
 
   <section aria-labelledby="rules">
     <h2 id="rules">The rules and their verses</h2>
     <p class="sub">King James Version, public domain. Open a rule to read its verses.</p>
-    <div id="ruleList"></div>
+    <div id="ruleList" class="cards"></div>
   </section>
 
   <section aria-labelledby="trad">
     <h2 id="trad">How traditions read these verses</h2>
     <p class="sub">Short paraphrases with their sources, side by side, with no verdict.</p>
-    <div class="seg" id="tradSeg" role="group" aria-label="Tradition" style="margin-bottom:18px"></div>
+    <div class="filters" id="tradSeg" role="group" aria-label="Tradition"></div>
     <p class="count" id="tradCount" aria-live="polite"></p>
-    <div id="noteList"></div>
+    <div id="noteList" class="cards"></div>
   </section>
 
   <section aria-labelledby="how">
     <h2 id="how">How to read this</h2>
     <div class="panel alt">
-      <table>
+      <div class="scroll"><table>
         <tr><th>Lean checks</th><th>Lean does not check</th></tr>
         <tr><td>That this written-down count always works, for every year</td><td>The Bible itself</td></tr>
         <tr><td>That the redemption price adds up and is never negative</td><td>Which tradition's reading is right</td></tr>
         <tr><td>That the verse text matches the pinned source</td><td>Whether or how these laws were kept in history</td></tr>
-      </table>
+      </table></div>
       <p>Where the verses leave a question open, each answer becomes its own reading, and each is proved on its own. A difference between readings is shown side by side, never as a fault in the text.</p>
     </div>
   </section>
@@ -233,9 +249,10 @@ function renderGrid() {
   html += `<div class="wk">Jubilee</div><div class="cell j jrow">Year ${jub}: the Jubilee${r.period === 49 ? ", and year 1 of the next week" : ", a year of its own"}</div>`;
   $("grid").innerHTML = html;
   $("cycleLabel").textContent = `Cycle ${cycle} · years ${start}–${jub}`;
+  $("readingCaption").textContent = r.title.split(":")[1].trim().replace(/^./, (c) => c.toUpperCase()) + ".";
   $("prev").disabled = cycle <= 1; $("next").disabled = cycle >= 7;
   $("gridChips").innerHTML = `<span class="chip">✓ ${sab} sabbatical years before the Jubilee (proved for every cycle)</span>` +
-    `<span class="chip c">Jubilee every ${r.period} years after year 50</span>`;
+    `<span class="chip c">📯 Jubilee in year 50, then every ${r.period} years</span>`;
   for (const b of $("readingSeg").children) b.setAttribute("aria-pressed", String(+b.dataset.i === reading));
   saveHash();
 }
@@ -271,7 +288,7 @@ function renderPrice() {
 function renderRules() {
   const vt = Object.fromEntries(site.verses.map((v) => [v.ref, v]));
   $("ruleList").innerHTML = site.rules.map((r) =>
-    `<details><summary>${esc(r.title)} <span class="tag">${r.verses.length} verses</span></summary><p>${esc(r.body)}</p>` +
+    `<details><summary><span class="t">${esc(r.title)}</span><span class="tag">${r.verses.length} verses</span></summary><p>${esc(r.body)}</p>` +
     r.verses.map((x) => `<blockquote>${esc(vt[x.ref].text)}<cite><a href="${esc(x.url)}">${esc(x.ref)}</a> · KJV</cite></blockquote>`).join("") +
     `</details>`).join("");
 }
@@ -284,17 +301,17 @@ function renderNotes() {
   const shown = site.notes.filter((n) => trad === "All" || n.tradition === trad);
   $("tradCount").textContent = `${shown.length} of ${site.notes.length} notes`;
   $("noteList").innerHTML = shown.map((n) =>
-    `<details><summary>${esc(n.title)} <span class="tag">${esc(n.tradition)}</span></summary><p>${esc(n.body)}</p>` +
+    `<details><summary><span class="t">${esc(n.title)}</span><span class="tag">${esc(n.tradition)}</span></summary><p>${esc(n.body)}</p>` +
     `<p class="muted">Source: <a href="${esc(n.url)}">${esc(n.source)}</a> · Verses: ${n.verses.map((v) => `<a href="${esc(v.url)}">${esc(v.ref)}</a>`).join(", ")}</p></details>`).join("");
 }
 
 fetch("site.json").then((r) => r.json()).then((j) => {
   site = j;
-  $("readingSeg").innerHTML = site.readings.map((r, i) => `<button data-i="${i}" aria-pressed="false">${esc(r.title)}</button>`).join("");
+  $("readingSeg").innerHTML = site.readings.map((r, i) => `<button data-i="${i}" aria-pressed="false">${esc(r.title.split(":")[0])}</button>`).join("");
   for (const b of $("readingSeg").children) b.onclick = () => { reading = +b.dataset.i; renderGrid(); };
   $("prev").onclick = () => { cycle--; renderGrid(); };
   $("next").onclick = () => { cycle++; renderGrid(); };
-  $("priceReading").innerHTML = site.readings.map((r, i) => `<option value="${i}">${esc(r.title)}</option>`).join("");
+  $("priceReading").innerHTML = site.readings.map((r, i) => `<option value="${i}">${esc(r.title.split(":")[0])}</option>`).join("");
   for (const id of ["priceReading", "saleYear", "rate", "redeem"]) $(id).addEventListener("input", renderPrice);
   $("loanYear").addEventListener("input", renderLoans);
   renderGrid(); renderLoans(); renderPrice(); renderRules(); renderNotes();
