@@ -1,0 +1,13 @@
+name = "bible-in-lean"
+defaultTargets = ["BibleLean", "export"]
+
+[[lean_lib]]
+name = "BibleLean"
+
+[[lean_exe]]
+name = "export"
+root = "Export"
+
+[[lean_exe]]
+name = "textdump"
+root = "TextDump"
