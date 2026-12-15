@@ -30,4 +30,6 @@ Rules:
 
 - State is shown as icon + word chips ("✓ never negative (proved)").
 
+- Data pages: a page whose list or table can grow past about 20 items ships with every data operation that fits its data: search, filters, sorting, grouping, paging or "show more", a count ("12 of 340"), bulk actions and filter state kept in the address; check this whenever such a page is built or changed.
+
 - Check every change at 360, 1536 and 2560 px.
