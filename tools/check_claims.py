@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
 # SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
-"""Every theorem name the README or the website names must exist as a Lean `theorem`; the page holds
+"""Every theorem name the README, the proof page or the website names must exist as a Lean `theorem`; the page holds
 no full verse of its own (verses render from docs/site.json); and every short quote in the page's
 section intros ("...") is word for word in a KJV verse (parts split at " ... ").
 
@@ -19,7 +19,7 @@ def main() -> int:
     lean = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "BibleLean").rglob("*.lean"))
     defined = set(re.findall(r"^theorem\s+([A-Za-z_][\w']*)", lean, re.M))
     bad = []
-    for doc in ["README.md", "docs/index.html"]:
+    for doc in ["README.md", "docs/what-is-proven.md", "docs/index.html"]:
         text = (ROOT / doc).read_text(encoding="utf-8")
         for name in set(re.findall(r"<code>([a-z][\w']*_[\w']*)</code>|`([a-z][\w']*_[\w']*)`", text)):
             n = name[0] or name[1]
